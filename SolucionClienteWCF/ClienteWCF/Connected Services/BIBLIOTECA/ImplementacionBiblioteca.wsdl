@@ -1,0 +1,305 @@
+<?xml version="1.0" encoding="utf-8"?>
+<wsdl:definitions xmlns:wsam="http://www.w3.org/2007/05/addressing/metadata" xmlns:wsx="http://schemas.xmlsoap.org/ws/2004/09/mex" xmlns:wsap="http://schemas.xmlsoap.org/ws/2004/08/addressing/policy" xmlns:msc="http://schemas.microsoft.com/ws/2005/12/wsdl/contract" xmlns:wsp="http://schemas.xmlsoap.org/ws/2004/09/policy" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/" xmlns:wsu="http://docs.oasis-open.org/wss/2004/01/oasis-200401-wss-wssecurity-utility-1.0.xsd" xmlns:soap12="http://schemas.xmlsoap.org/wsdl/soap12/" xmlns:soapenc="http://schemas.xmlsoap.org/soap/encoding/" xmlns:tns="http://tempuri.org/" xmlns:wsa10="http://www.w3.org/2005/08/addressing" xmlns:wsaw="http://www.w3.org/2006/05/addressing/wsdl" xmlns:wsa="http://schemas.xmlsoap.org/ws/2004/08/addressing" name="ImplementacionBiblioteca" targetNamespace="http://tempuri.org/" xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">
+  <wsdl:types>
+    <xsd:schema targetNamespace="http://tempuri.org/Imports">
+      <xsd:import schemaLocation="http://localhost:8733/Design_Time_Addresses/LibreriaComun1/MyService/?xsd=xsd0" namespace="http://tempuri.org/" />
+      <xsd:import schemaLocation="http://localhost:8733/Design_Time_Addresses/LibreriaComun1/MyService/?xsd=xsd1" namespace="http://schemas.microsoft.com/2003/10/Serialization/" />
+      <xsd:import schemaLocation="http://localhost:8733/Design_Time_Addresses/LibreriaComun1/MyService/?xsd=xsd2" namespace="http://schemas.datacontract.org/2004/07/LibreriaComun" />
+    </xsd:schema>
+  </wsdl:types>
+  <wsdl:message name="InterfazGestorBibliotecario_Conexion_InputMessage">
+    <wsdl:part name="parameters" element="tns:Conexion" />
+  </wsdl:message>
+  <wsdl:message name="InterfazGestorBibliotecario_Conexion_OutputMessage">
+    <wsdl:part name="parameters" element="tns:ConexionResponse" />
+  </wsdl:message>
+  <wsdl:message name="InterfazGestorBibliotecario_Desconexion_InputMessage">
+    <wsdl:part name="parameters" element="tns:Desconexion" />
+  </wsdl:message>
+  <wsdl:message name="InterfazGestorBibliotecario_Desconexion_OutputMessage">
+    <wsdl:part name="parameters" element="tns:DesconexionResponse" />
+  </wsdl:message>
+  <wsdl:message name="InterfazGestorBibliotecario_AbrirRepositorio_InputMessage">
+    <wsdl:part name="parameters" element="tns:AbrirRepositorio" />
+  </wsdl:message>
+  <wsdl:message name="InterfazGestorBibliotecario_AbrirRepositorio_OutputMessage">
+    <wsdl:part name="parameters" element="tns:AbrirRepositorioResponse" />
+  </wsdl:message>
+  <wsdl:message name="InterfazGestorBibliotecario_GuardarRepositorio_InputMessage">
+    <wsdl:part name="parameters" element="tns:GuardarRepositorio" />
+  </wsdl:message>
+  <wsdl:message name="InterfazGestorBibliotecario_GuardarRepositorio_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GuardarRepositorioResponse" />
+  </wsdl:message>
+  <wsdl:message name="InterfazGestorBibliotecario_NRepositorios_InputMessage">
+    <wsdl:part name="parameters" element="tns:NRepositorios" />
+  </wsdl:message>
+  <wsdl:message name="InterfazGestorBibliotecario_NRepositorios_OutputMessage">
+    <wsdl:part name="parameters" element="tns:NRepositoriosResponse" />
+  </wsdl:message>
+  <wsdl:message name="InterfazGestorBibliotecario_DatosRepositorio_InputMessage">
+    <wsdl:part name="parameters" element="tns:DatosRepositorio" />
+  </wsdl:message>
+  <wsdl:message name="InterfazGestorBibliotecario_DatosRepositorio_OutputMessage">
+    <wsdl:part name="parameters" element="tns:DatosRepositorioResponse" />
+  </wsdl:message>
+  <wsdl:message name="InterfazGestorBibliotecario_NuevoLibro_InputMessage">
+    <wsdl:part name="parameters" element="tns:NuevoLibro" />
+  </wsdl:message>
+  <wsdl:message name="InterfazGestorBibliotecario_NuevoLibro_OutputMessage">
+    <wsdl:part name="parameters" element="tns:NuevoLibroResponse" />
+  </wsdl:message>
+  <wsdl:message name="InterfazGestorBibliotecario_Comprar_InputMessage">
+    <wsdl:part name="parameters" element="tns:Comprar" />
+  </wsdl:message>
+  <wsdl:message name="InterfazGestorBibliotecario_Comprar_OutputMessage">
+    <wsdl:part name="parameters" element="tns:ComprarResponse" />
+  </wsdl:message>
+  <wsdl:message name="InterfazGestorBibliotecario_Retirar_InputMessage">
+    <wsdl:part name="parameters" element="tns:Retirar" />
+  </wsdl:message>
+  <wsdl:message name="InterfazGestorBibliotecario_Retirar_OutputMessage">
+    <wsdl:part name="parameters" element="tns:RetirarResponse" />
+  </wsdl:message>
+  <wsdl:message name="InterfazGestorBibliotecario_Ordenar_InputMessage">
+    <wsdl:part name="parameters" element="tns:Ordenar" />
+  </wsdl:message>
+  <wsdl:message name="InterfazGestorBibliotecario_Ordenar_OutputMessage">
+    <wsdl:part name="parameters" element="tns:OrdenarResponse" />
+  </wsdl:message>
+  <wsdl:message name="InterfazGestorBibliotecario_NLibros_InputMessage">
+    <wsdl:part name="parameters" element="tns:NLibros" />
+  </wsdl:message>
+  <wsdl:message name="InterfazGestorBibliotecario_NLibros_OutputMessage">
+    <wsdl:part name="parameters" element="tns:NLibrosResponse" />
+  </wsdl:message>
+  <wsdl:message name="InterfazGestorBibliotecario_Buscar_InputMessage">
+    <wsdl:part name="parameters" element="tns:Buscar" />
+  </wsdl:message>
+  <wsdl:message name="InterfazGestorBibliotecario_Buscar_OutputMessage">
+    <wsdl:part name="parameters" element="tns:BuscarResponse" />
+  </wsdl:message>
+  <wsdl:message name="InterfazGestorBibliotecario_Descargar_InputMessage">
+    <wsdl:part name="parameters" element="tns:Descargar" />
+  </wsdl:message>
+  <wsdl:message name="InterfazGestorBibliotecario_Descargar_OutputMessage">
+    <wsdl:part name="parameters" element="tns:DescargarResponse" />
+  </wsdl:message>
+  <wsdl:message name="InterfazGestorBibliotecario_Prestar_InputMessage">
+    <wsdl:part name="parameters" element="tns:Prestar" />
+  </wsdl:message>
+  <wsdl:message name="InterfazGestorBibliotecario_Prestar_OutputMessage">
+    <wsdl:part name="parameters" element="tns:PrestarResponse" />
+  </wsdl:message>
+  <wsdl:message name="InterfazGestorBibliotecario_Devolver_InputMessage">
+    <wsdl:part name="parameters" element="tns:Devolver" />
+  </wsdl:message>
+  <wsdl:message name="InterfazGestorBibliotecario_Devolver_OutputMessage">
+    <wsdl:part name="parameters" element="tns:DevolverResponse" />
+  </wsdl:message>
+  <wsdl:portType name="InterfazGestorBibliotecario">
+    <wsdl:operation name="Conexion">
+      <wsdl:input wsaw:Action="http://tempuri.org/InterfazGestorBibliotecario/Conexion" message="tns:InterfazGestorBibliotecario_Conexion_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/InterfazGestorBibliotecario/ConexionResponse" message="tns:InterfazGestorBibliotecario_Conexion_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="Desconexion">
+      <wsdl:input wsaw:Action="http://tempuri.org/InterfazGestorBibliotecario/Desconexion" message="tns:InterfazGestorBibliotecario_Desconexion_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/InterfazGestorBibliotecario/DesconexionResponse" message="tns:InterfazGestorBibliotecario_Desconexion_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="AbrirRepositorio">
+      <wsdl:input wsaw:Action="http://tempuri.org/InterfazGestorBibliotecario/AbrirRepositorio" message="tns:InterfazGestorBibliotecario_AbrirRepositorio_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/InterfazGestorBibliotecario/AbrirRepositorioResponse" message="tns:InterfazGestorBibliotecario_AbrirRepositorio_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GuardarRepositorio">
+      <wsdl:input wsaw:Action="http://tempuri.org/InterfazGestorBibliotecario/GuardarRepositorio" message="tns:InterfazGestorBibliotecario_GuardarRepositorio_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/InterfazGestorBibliotecario/GuardarRepositorioResponse" message="tns:InterfazGestorBibliotecario_GuardarRepositorio_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="NRepositorios">
+      <wsdl:input wsaw:Action="http://tempuri.org/InterfazGestorBibliotecario/NRepositorios" message="tns:InterfazGestorBibliotecario_NRepositorios_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/InterfazGestorBibliotecario/NRepositoriosResponse" message="tns:InterfazGestorBibliotecario_NRepositorios_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="DatosRepositorio">
+      <wsdl:input wsaw:Action="http://tempuri.org/InterfazGestorBibliotecario/DatosRepositorio" message="tns:InterfazGestorBibliotecario_DatosRepositorio_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/InterfazGestorBibliotecario/DatosRepositorioResponse" message="tns:InterfazGestorBibliotecario_DatosRepositorio_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="NuevoLibro">
+      <wsdl:input wsaw:Action="http://tempuri.org/InterfazGestorBibliotecario/NuevoLibro" message="tns:InterfazGestorBibliotecario_NuevoLibro_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/InterfazGestorBibliotecario/NuevoLibroResponse" message="tns:InterfazGestorBibliotecario_NuevoLibro_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="Comprar">
+      <wsdl:input wsaw:Action="http://tempuri.org/InterfazGestorBibliotecario/Comprar" message="tns:InterfazGestorBibliotecario_Comprar_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/InterfazGestorBibliotecario/ComprarResponse" message="tns:InterfazGestorBibliotecario_Comprar_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="Retirar">
+      <wsdl:input wsaw:Action="http://tempuri.org/InterfazGestorBibliotecario/Retirar" message="tns:InterfazGestorBibliotecario_Retirar_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/InterfazGestorBibliotecario/RetirarResponse" message="tns:InterfazGestorBibliotecario_Retirar_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="Ordenar">
+      <wsdl:input wsaw:Action="http://tempuri.org/InterfazGestorBibliotecario/Ordenar" message="tns:InterfazGestorBibliotecario_Ordenar_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/InterfazGestorBibliotecario/OrdenarResponse" message="tns:InterfazGestorBibliotecario_Ordenar_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="NLibros">
+      <wsdl:input wsaw:Action="http://tempuri.org/InterfazGestorBibliotecario/NLibros" message="tns:InterfazGestorBibliotecario_NLibros_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/InterfazGestorBibliotecario/NLibrosResponse" message="tns:InterfazGestorBibliotecario_NLibros_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="Buscar">
+      <wsdl:input wsaw:Action="http://tempuri.org/InterfazGestorBibliotecario/Buscar" message="tns:InterfazGestorBibliotecario_Buscar_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/InterfazGestorBibliotecario/BuscarResponse" message="tns:InterfazGestorBibliotecario_Buscar_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="Descargar">
+      <wsdl:input wsaw:Action="http://tempuri.org/InterfazGestorBibliotecario/Descargar" message="tns:InterfazGestorBibliotecario_Descargar_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/InterfazGestorBibliotecario/DescargarResponse" message="tns:InterfazGestorBibliotecario_Descargar_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="Prestar">
+      <wsdl:input wsaw:Action="http://tempuri.org/InterfazGestorBibliotecario/Prestar" message="tns:InterfazGestorBibliotecario_Prestar_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/InterfazGestorBibliotecario/PrestarResponse" message="tns:InterfazGestorBibliotecario_Prestar_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="Devolver">
+      <wsdl:input wsaw:Action="http://tempuri.org/InterfazGestorBibliotecario/Devolver" message="tns:InterfazGestorBibliotecario_Devolver_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/InterfazGestorBibliotecario/DevolverResponse" message="tns:InterfazGestorBibliotecario_Devolver_OutputMessage" />
+    </wsdl:operation>
+  </wsdl:portType>
+  <wsdl:binding name="BasicHttpBinding_InterfazGestorBibliotecario" type="tns:InterfazGestorBibliotecario">
+    <soap:binding transport="http://schemas.xmlsoap.org/soap/http" />
+    <wsdl:operation name="Conexion">
+      <soap:operation soapAction="http://tempuri.org/InterfazGestorBibliotecario/Conexion" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="Desconexion">
+      <soap:operation soapAction="http://tempuri.org/InterfazGestorBibliotecario/Desconexion" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="AbrirRepositorio">
+      <soap:operation soapAction="http://tempuri.org/InterfazGestorBibliotecario/AbrirRepositorio" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GuardarRepositorio">
+      <soap:operation soapAction="http://tempuri.org/InterfazGestorBibliotecario/GuardarRepositorio" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="NRepositorios">
+      <soap:operation soapAction="http://tempuri.org/InterfazGestorBibliotecario/NRepositorios" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="DatosRepositorio">
+      <soap:operation soapAction="http://tempuri.org/InterfazGestorBibliotecario/DatosRepositorio" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="NuevoLibro">
+      <soap:operation soapAction="http://tempuri.org/InterfazGestorBibliotecario/NuevoLibro" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="Comprar">
+      <soap:operation soapAction="http://tempuri.org/InterfazGestorBibliotecario/Comprar" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="Retirar">
+      <soap:operation soapAction="http://tempuri.org/InterfazGestorBibliotecario/Retirar" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="Ordenar">
+      <soap:operation soapAction="http://tempuri.org/InterfazGestorBibliotecario/Ordenar" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="NLibros">
+      <soap:operation soapAction="http://tempuri.org/InterfazGestorBibliotecario/NLibros" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="Buscar">
+      <soap:operation soapAction="http://tempuri.org/InterfazGestorBibliotecario/Buscar" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="Descargar">
+      <soap:operation soapAction="http://tempuri.org/InterfazGestorBibliotecario/Descargar" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="Prestar">
+      <soap:operation soapAction="http://tempuri.org/InterfazGestorBibliotecario/Prestar" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="Devolver">
+      <soap:operation soapAction="http://tempuri.org/InterfazGestorBibliotecario/Devolver" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+  </wsdl:binding>
+  <wsdl:service name="ImplementacionBiblioteca">
+    <wsdl:port name="BasicHttpBinding_InterfazGestorBibliotecario" binding="tns:BasicHttpBinding_InterfazGestorBibliotecario">
+      <soap:address location="http://localhost:8733/Design_Time_Addresses/LibreriaComun1/MyService/" />
+    </wsdl:port>
+  </wsdl:service>
+</wsdl:definitions>
